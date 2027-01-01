@@ -1,4 +1,4 @@
-# heart-disease-prediction-ml
+# Heart Disease Prediction System
 
 ## Project Overview
 The Heart Disease Prediction System is a machine learning-based project developed to predict the possibility of heart disease based on the input health parameters provided by the user.
