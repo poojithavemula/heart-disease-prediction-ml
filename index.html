@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>❤️ Heart Disease Predictor</h1>
+
+    <!-- Notice for users -->
+    <p style="background-color:#f0f8ff; padding:10px; border-radius:8px; color:#333;">
+      ℹ️ <b>Note:</b> Before filling the form, please click on the <b>View Range Details</b> given at the bottom of the page for the meaning of each value (0, 1, 2, 3, etc.).
+    </p>
+
+    <form id="predictForm">
+      <table>
+        <tr>
+          <td><label for="age">Age</label></td>
+          <td>:</td>
+          <td><input type="number" name="age" id="age" min="1" max="120" required></td>
+        </tr>
+        <tr>
+          <td><label for="sex">Sex (0-1)</label></td>
+          <td>:</td>
+          <td><input type="number" name="sex" id="sex" min="0" max="1" required></td>
+        </tr>
+        <tr>
+          <td><label for="cp">Chest Pain Type (0-3)</label></td>
+          <td>:</td>
+          <td><input type="number" name="cp" id="cp" min="0" max="3" required></td>
+        </tr>
+        <tr>
+          <td><label for="trestbps">Resting Blood Pressure</label></td>
+          <td>:</td>
+          <td><input type="number" name="trestbps" id="trestbps" min="80" max="200" required></td>
+        </tr>
+        <tr>
+          <td><label for="chol">Cholesterol (mg/dl)</label></td>
+          <td>:</td>
+          <td><input type="number" name="chol" id="chol" min="100" max="600" required></td>
+        </tr>
+        <tr>
+          <td><label for="fbs">Fasting Blood Sugar > 120 (0-1)</label></td>
+          <td>:</td>
+          <td><input type="number" name="fbs" id="fbs" min="0" max="1" required></td>
+        </tr>
+        <tr>
+          <td><label for="restecg">Resting ECG (0-2)</label></td>
+          <td>:</td>
+          <td><input type="number" name="restecg" id="restecg" min="0" max="2" required></td>
+        </tr>
+        <tr>
+          <td><label for="thalach">Max Heart Rate</label></td>
+          <td>:</td>
+          <td><input type="number" name="thalach" id="thalach" min="60" max="220" required></td>
+        </tr>
+        <tr>
+          <td><label for="exang">Exercise Induced Angina (0-1)</label></td>
+          <td>:</td>
+          <td><input type="number" name="exang" id="exang" min="0" max="1" required></td>
+        </tr>
+        <tr>
+          <td><label for="oldpeak">ST Depression (0.0-6.2)</label></td>
+          <td>:</td>
+          <td><input type="number" name="oldpeak" id="oldpeak" step="0.1" min="0" max="6.2" required></td>
+        </tr>
+        <tr>
+          <td><label for="slope">Slope (0-2)</label></td>
+          <td>:</td>
+          <td><input type="number" name="slope" id="slope" min="0" max="2" required></td>
+        </tr>
+        <tr>
+          <td><label for="ca">Major Vessels (0-3)</label></td>
+          <td>:</td>
+          <td><input type="number" name="ca" id="ca" min="0" max="3" required></td>
+        </tr>
+        <tr>
+          <td><label for="thal">Thal (0-2)</label></td>
+          <td>:</td>
+          <td><input type="number" name="thal" id="thal" min="0" max="2" required></td>
+        </tr>
+      </table>
+        <div style="text-align:center; margin-top:20px;">
+          <button type="submit">🔍 Predict Heart Disease Risk</button>
+        </div>
+    </form>
+    
+    <div class="loader" id="loader">
+      <div class="loader-spinner"></div>
+      <p>Analyzing your health data...</p>
+    </div>
+
+    <div id="error" class="error"></div>
+    <div id="result"></div>
+    
+    <!--Reference Range Details-->
+    <details style="margin-top:25px; background:#f9f9ff; border:1px solid #ccc; border-radius:10px; padding:15px;">
+      <summary style="font-weight:bold; font-size:16px; cursor:pointer; color:#333;">
+        📘 View Range Details
+      </summary>
+      <div style="margin-top:10px; line-height:1.6; color:#444;">
+        <p><b>Sex (0–1):</b><br>0 = Female,<br> 1 = Male</p>
+        <p><b>Chest Pain Type (0–3):</b><br> 0 = Typical Angina (pain due to heart),<br> 1 = Atypical Angina (not typical heart pain),<br> 2 = Non-anginal Pain (not related to the heart),<br> 3 = Asymptomatic (no pain but heart issues may exist)</p>
+        <p><b>Fasting Blood Sugar (0–1):</b><br> 0 = Less than 120 mg/dl,<br>1 = More than 120 mg/dl</p>
+        <p><b>Resting ECG (0–2):</b><br> 0 = Normal,<br> 1 = Slight abnormality(may indicate heart issues),<br> 2 = Definite abnormality (thickened heart muscle)</p>
+        <p><b>Exercise Induced Angina (0–1):</b><br> 0 = No chest pain during exercise,<br> 1 = Chest pain during exercise</p>
+        <p><b>ST Depression (0.0–6.2):</b><br> Indicates how much the heart’s activity drops after exercise. 
+      <br>Lower values (0–1) show normal response,<br>Higher values (3 or more) may indicate stress on the heart.</p>
+        <p><b>Slope (0–2):</b><br> 0 = Downsloping (bad sign),<br> 1 = Flat (neutral, still risky),<br> 2 = Upsloping (usually normal)</p>
+        <p><b>Major Vessels (0–3):</b><br> How many major heart vessels are blocked - <br> More blockage → higher risk</p>
+        <p><b>Thal (0–2):</b><br> 0 = Normal blood flow,<br> 1 = Fixed defect(permanent heart damage, blood flow doesn’t change),<br> 2 = Reversible defect(low blood supply to the heart)</p>
+      </div>
+    </details>
+  </div>
+  <script src="script.js"></script>
+  </body>
+</html>
